@@ -1,28 +1,14 @@
 from datetime import datetime
 
-from pydantic import BaseModel, EmailStr
+from fastapi_users import schemas
+from pydantic import ConfigDict, Field
 
 
-class UserCreate(BaseModel):
-    email: EmailStr
-    password: str
-
-
-class UserRead(BaseModel):
-    id: int
-    email: EmailStr
+class UserRead(schemas.BaseUser[int]):
     created_at: datetime
 
-    model_config = {
-        "from_attributes": True
-    }
+    model_config = ConfigDict(from_attributes=True)
 
 
-class Token(BaseModel):
-    access_token: str
-    token_type: str
-
-
-class TokenData(BaseModel):
-    email: str | None = None
-    
+class UserCreate(schemas.BaseUserCreate):
+    pass
