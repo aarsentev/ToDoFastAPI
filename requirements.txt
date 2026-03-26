@@ -6,6 +6,8 @@ aiosqlite
 pydantic
 pydantic-settings
 python-dotenv
-python-jose[cryptography]
-passlib[bcrypt]
+pydantic[email]
+fastapi-users[sqlalchemy]>=15.0
+fastapi-users-db-sqlalchemy>=7.0
 asyncpg
+python-multipart
